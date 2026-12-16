@@ -3,48 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#17232b">
 <meta name="description" content="A mobile-friendly multi-currency calculator with live USD exchange rates.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>GoldXHunter Currency V2.4</title>
+<title>GoldXHunter Currency Calculator</title>
 <style>
 :root{color-scheme:dark;--bg:#080e1a;--panel:#111c2d;--panel2:#0b1423;--line:#24344b;--muted:#91a3ba;--text:#eef5ff;--cyan:#48c8f5;--green:#4ade9b;--red:#fb7185;--gold:#d7b56d}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#14243a 0%,var(--bg) 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
 main{width:min(100%,520px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 18px}.brand{display:flex;gap:11px;align-items:center}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#1b3854,#0b1728);border:1px solid #31516c;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:18px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800}.top h1{font-size:19px;margin:1px 0 0}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted);font-size:11px}
 .card{background:linear-gradient(160deg,rgba(21,35,54,.98),rgba(13,23,38,.98));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 16px 42px #0005;margin-bottom:13px}.rate-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.section-label{font-size:11px;letter-spacing:1.3px;color:var(--muted);font-weight:800;text-transform:uppercase}.rate-status{font-size:11px;color:var(--green)}.rates{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:13px}.rate{background:var(--panel2);border:1px solid #1d2b40;border-radius:12px;padding:10px}.rate b{display:block;font-size:12px;color:var(--muted);font-weight:600}.rate strong{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}.rate small{display:block;color:#6f839d;font-size:10px;margin-top:2px}
-.currency-list{display:grid;gap:9px;margin-top:14px}.currency-row{background:var(--panel2);border:1px solid #203049;border-radius:13px;padding:10px}.currency-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;min-width:0}.currency-heading{font-weight:850;color:var(--cyan);font-size:12px;min-width:0}.currency-heading span{display:block;color:#70839c;font-size:10px;font-weight:500}.usd-equivalent{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto;min-width:0}.usd-equivalent label{color:var(--text);font-size:10px;font-weight:700;white-space:nowrap}.usd-equivalent .flow-net{width:clamp(112px,30vw,140px);height:38px;min-height:38px;flex:0 0 auto}.flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.flow-cell{min-width:0}.flow-cell label{display:block;color:var(--muted);font-size:10px;margin:0 0 4px}.flow-input{width:100%;min-width:0;padding:9px 5px;border:1px solid #344a66;border-radius:8px;background:#091424;color:var(--text);font-size:14px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}.flow-net{min-height:38px;display:flex;align-items:center;justify-content:flex-end;padding:7px 5px;border:1px solid #23515a;border-radius:8px;background:#0c2631;color:var(--green);font-size:13px;font-weight:750;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.flow-net.negative{color:var(--red);border-color:#633847;background:#2a1721}.totals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:15px}.total{min-width:0;padding:12px 6px}.total span{font-size:9px;letter-spacing:.5px}.total strong{font-size:clamp(17px,4.5vw,25px);overflow-wrap:anywhere}
+.currency-list{display:grid;gap:9px;margin-top:14px;margin-bottom:16px}.currency-row{background:var(--panel2);border:1px solid #203049;border-radius:13px;padding:10px}.currency-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;min-width:0}.currency-heading{font-weight:850;color:var(--cyan);font-size:12px;min-width:0}.currency-heading span{display:block;color:#70839c;font-size:10px;font-weight:500}.usd-equivalent{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:0 0 auto;min-width:0}.usd-equivalent label{color:var(--text);font-size:10px;font-weight:700;white-space:nowrap}.usd-equivalent .flow-net{width:clamp(112px,30vw,140px);height:38px;min-height:38px;flex:0 0 auto}.flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.flow-cell{min-width:0}.flow-cell label{display:block;color:var(--muted);font-size:10px;margin:0 0 4px}.flow-input{width:100%;min-width:0;padding:9px 5px;border:1px solid #344a66;border-radius:8px;background:#091424;color:var(--text);font-size:14px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}.flow-net{min-height:38px;display:flex;align-items:center;justify-content:flex-end;padding:7px 5px;border:1px solid #23515a;border-radius:8px;background:#0c2631;color:var(--green);font-size:13px;font-weight:750;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.flow-net.negative{color:var(--red);border-color:#633847;background:#2a1721}.totals-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:15px}.total{min-width:0;padding:12px 6px}.total span{font-size:9px;letter-spacing:.5px}.total strong{font-size:clamp(17px,4.5vw,25px);overflow-wrap:anywhere}
 .total{background:linear-gradient(120deg,#0c2631,#102b31);border:1px solid #23515a;border-radius:17px;padding:10px 4px;text-align:center;margin-top:0;min-width:0}.total span{display:block;color:#9db7bd;font-size:9px;letter-spacing:.35px;text-transform:uppercase;line-height:1.25;min-height:23px}.total strong{display:block;font-size:clamp(29px,8vw,38px);color:var(--green);letter-spacing:-1px;font-variant-numeric:tabular-nums;margin-top:4px}.totals-grid .total strong{font-size:clamp(12px,3.2vw,19px);letter-spacing:-.55px;white-space:nowrap;overflow:visible}.totals-grid .total span{font-size:clamp(7px,2vw,9px);letter-spacing:.25px}
-.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}button{border:0;border-radius:12px;padding:12px 9px;font:700 13px system-ui;cursor:pointer;min-height:44px}button:active{transform:scale(.98)}.primary{background:var(--cyan);color:#061522}.secondary{background:#263951;color:var(--text)}.quiet{background:#1a293c;color:#c0ccdb;border:1px solid #31445d}.mini-actions{display:flex;gap:8px;margin-top:9px}.mini-actions button{flex:1;min-height:39px;font-size:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:14px}button{border:0;border-radius:12px;padding:12px 9px;font:700 13px system-ui;cursor:pointer;min-height:44px}button:active{transform:scale(.98)}.primary{background:var(--cyan);color:#061522}.secondary{background:#263951;color:var(--text)}.quiet{background:#1a293c;color:#c0ccdb;border:1px solid #31445d}.mini-actions{display:flex;gap:8px;margin-top:9px}.mini-actions button{flex:1;min-height:39px;font-size:12px}
 .settings{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}.settings button{background:transparent;color:var(--cyan);padding:5px;font-size:12px;min-height:30px}.status{font-size:11px;color:var(--muted);text-align:center;margin:13px 4px 0;min-height:16px}.status.error{color:var(--red)}.status.ok{color:var(--green)}
 .panel-title{display:flex;justify-content:space-between;align-items:center}.history-list{display:grid;gap:8px;margin-top:12px}.history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel2);border:1px solid #203049;border-radius:11px;padding:10px}.history-item strong{font-size:13px}.history-item small{display:block;color:var(--muted);font-size:10px}.history-item button{min-height:32px;padding:5px 9px;font-size:11px}
 .modal{position:fixed;inset:0;background:#020711cc;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.show{display:flex}.sheet{width:min(100%,520px);background:#142238;border:1px solid #38506b;border-radius:20px;padding:19px;margin-bottom:env(safe-area-inset-bottom);max-height:85vh;overflow:auto}.sheet h2{font-size:18px;margin:0 0 6px}.sheet p{font-size:12px;color:var(--muted);margin:0 0 14px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input{width:100%;padding:12px;border:1px solid #344a66;border-radius:10px;background:#091424;color:var(--text);font-size:15px}.sheet-actions{display:flex;gap:8px;margin-top:16px}.sheet-actions button{flex:1}
-.quick-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}.quick-sub{font-size:11px;color:var(--muted);margin:0 0 13px}.quick-amount{width:100%;padding:13px 12px;border:1px solid #344a66;border-radius:11px;background:#091424;color:var(--text);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.quick-pair{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px;align-items:end}.quick-pair label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.quick-pair select{width:100%;min-width:0;padding:12px 8px;border:1px solid #344a66;border-radius:10px;background:#091424;color:var(--text);font-size:14px;font-weight:700}.swap-btn{min-height:43px;padding:7px;background:#263951;color:var(--cyan);font-size:20px}.quick-result{margin-top:13px;background:linear-gradient(120deg,#0c2631,#102b31);border:1px solid #23515a;border-radius:14px;padding:14px;text-align:center}.quick-result small{display:block;color:#9db7bd;font-size:10px;letter-spacing:1px;text-transform:uppercase}.quick-result strong{display:block;color:var(--green);font-size:clamp(23px,6vw,31px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:3px}.quick-rate{font-size:10px;color:var(--muted);text-align:center;margin-top:8px}
-footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
+.quick-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}.quick-sub{font-size:11px;color:var(--muted);margin:0 0 13px}.quick-amount{width:100%;padding:13px 12px;border:1px solid #344a66;border-radius:11px;background:#091424;color:var(--text);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.quick-pair{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px;align-items:end}.quick-pair label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.quick-pair select{width:100%;min-width:0;padding:12px 8px;border:1px solid #344a66;border-radius:10px;background:#091424;color:var(--text);font-size:14px;font-weight:700}.swap-btn{min-height:43px;padding:7px;background:linear-gradient(135deg,#e1c47f,#b38a43);border:1px solid #e1c783;color:#17130a;font-size:20px;box-shadow:0 2px 8px #0005}.quick-result{margin-top:13px;background:linear-gradient(120deg,#0c2631,#102b31);border:1px solid #23515a;border-radius:14px;padding:14px;text-align:center}.quick-result small{display:block;color:#9db7bd;font-size:10px;letter-spacing:1px;text-transform:uppercase}.quick-result strong{display:block;color:var(--green);font-size:clamp(23px,6vw,31px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:3px}.quick-rate{font-size:10px;color:var(--muted);text-align:center;margin-top:6px;min-height:14px}
+footer{text-align:center;color:#5d718b;font-size:10px;margin:26px 0 14px;padding:8px 10px 12px;line-height:1.55;clear:both}
 @media(min-width:520px){body{padding-top:28px}.card{padding:21px}}
+
+/* GoldXHunter V3.1 visual layer */
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--panel2:#101010;--line:#39342a;--muted:#a9a39a;--text:#f2f0eb;--cyan:#d6b46a;--green:#42cf8b;--red:#f16b72;--gold:#d8b66d}
+body{background:radial-gradient(ellipse at 18% 0%,#292216 0%,#101010 34%,#080808 76%);padding:24px clamp(12px,2vw,30px) 36px}
+.app-shell{width:min(1600px,100%);margin:0 auto}
+.top{margin:0 2px 18px;padding:8px 4px 16px;border-bottom:1px solid #403725}
+.brand{gap:14px}.brand-logo{width:48px;height:48px;object-fit:contain;border-radius:12px;filter:drop-shadow(0 3px 8px #0009)}
+.top h1{font-size:clamp(20px,2vw,27px);letter-spacing:.1px}.version-tag{display:inline-block;margin-left:8px;padding:3px 7px;border:1px solid #806a3d;border-radius:5px;color:var(--gold);font-size:9px;letter-spacing:1.2px;vertical-align:middle}
+.eyebrow{color:var(--gold);letter-spacing:2.5px}.pill{border-color:#55482d;color:#d4c6a4}
+.workspace{display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);gap:18px;align-items:start}
+.page{min-width:0;position:relative;z-index:1}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px 10px;color:var(--gold);font-size:10px;font-weight:850;letter-spacing:1.5px}.page-heading small{font-size:10px;letter-spacing:.2px;color:#8f887c;font-weight:500;text-align:right}
+.card{background:linear-gradient(155deg,rgba(26,25,22,.98),rgba(14,14,14,.99));border:1px solid #403a2e;border-radius:16px;padding:17px;box-shadow:0 14px 36px #0007;margin-bottom:14px}
+.section-label{color:#c0b69f}.rate-status{color:var(--green)}
+.rate{background:#101010;border-color:#39342a}.rate strong{color:#f2ead8}
+.quick-amount,.quick-pair select,.flow-input,.field input{background:#0b0b0b;border-color:#484033}.quick-amount:focus,.quick-pair select:focus,.flow-input:focus,.field input:focus{outline:1px solid #b8944d;border-color:#b8944d}
+.quick-result{background:#111;border-color:#5a482a;margin-top:10px;padding:12px}.quick-result small{color:#b9a77f}.quick-result strong{color:#e4c57f}
+.flow-net{background:#171717;border-color:#48443d;color:var(--green)}.flow-net.negative{background:#1b1717;border-color:#653a3d;color:var(--red)}
+.total{background:#171717;border-color:#574a30}.total span{color:#bdb4a4}.total strong{color:#e0c17d}
+.primary{background:linear-gradient(135deg,#e1c47f,#b38a43);color:#17130a}.secondary{background:#292720;color:#e8d8b4;border:1px solid #665638}.quiet{background:#1a1a19;color:#d2c9b8;border:1px solid #454033}
+.settings{border-color:#3c3528}.settings button{color:var(--gold)}
+.settings .settings-action{margin-right:19px;background:linear-gradient(135deg,#e1c47f,#b38a43);color:#17130a;border:1px solid #e1c783;padding:10px 16px;min-height:42px;font-size:12px;box-shadow:0 2px 8px #0005}.confirm-sheet{width:min(100%,460px);align-self:center;margin:auto;background:linear-gradient(155deg,#211f19,#111);border:1px solid #806a3d;box-shadow:0 22px 70px #000b}.confirm-sheet h2{color:var(--gold);letter-spacing:.8px;text-transform:uppercase}.confirm-sheet .sheet-actions button{min-height:44px}.confirm-sheet .confirm-copy{color:#d8d0c0;line-height:1.6}.modal.confirm-modal{align-items:center;background:rgba(0,0,0,.76)}
+.currency-row{background:#101010;border-color:#37332b}.currency-heading{color:#d9bd7d}.currency-heading span{color:#918979}
+.entry-divider{display:flex;align-items:center;gap:12px;margin:18px 2px 13px;color:#c7ad70;font-size:10px;font-weight:850;letter-spacing:1.3px}.entry-divider i{height:1px;background:#51452e;flex:1}
+.entries-card .totals-grid{margin-top:0}.entries-card .total{padding:14px 8px}.entries-card .totals-grid .total strong{font-size:clamp(15px,1.7vw,23px)}
+.history-item{background:#101010;border-color:#37332b}
+.mobile-tabs{display:none}
+@media(min-width:900px){.control-page .card{padding:20px}.entries-card{padding:20px}.entries-card .currency-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.entries-card .currency-row{padding:11px}.entries-card .flow-grid{gap:6px}.entries-card .flow-input{font-size:13px}.entries-card .usd-equivalent .flow-net{width:clamp(105px,11vw,135px)}}
+@media(max-width:899px){body{padding:calc(12px + env(safe-area-inset-top)) 12px calc(22px + env(safe-area-inset-bottom))}.workspace{display:block}.mobile-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 15px;padding:5px;background:#111;border:1px solid #3b3428;border-radius:12px}.mobile-tab{min-height:42px;padding:9px 5px;background:transparent;border:1px solid transparent;color:#a9a18f;font-size:10px;letter-spacing:.7px}.mobile-tab.active{background:linear-gradient(135deg,#d9bd7b,#a77e3e);color:#17130a;border-color:#e1c783}.page{display:none}.page.active{display:block}.page-heading{padding:0 3px 9px}.entries-card .currency-list{grid-template-columns:1fr}.entries-card .total{padding:11px 5px}.entries-card .totals-grid .total strong{font-size:clamp(12px,3.2vw,19px)}.card{padding:15px}.top{margin-bottom:13px}}
+@media(min-width:900px){.page{display:block!important}}
+
+
+/* Integrated CRM report import */
+.crm-import-card{border:1px solid rgba(215,181,109,.42);background:linear-gradient(145deg,rgba(42,32,14,.48),rgba(17,17,17,.92))}
+.crm-import-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.crm-import-head .section-label{color:var(--gold)}
+.crm-import-help{font-size:12px;color:var(--muted);margin:9px 0 12px}
+.crm-import-area{width:100%;min-height:112px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#090909;color:var(--text);padding:11px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.crm-import-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.crm-import-tools input[type=file]{max-width:100%;font-size:11px;color:var(--muted)}
+.crm-import-preview{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.crm-import-preview .preview-scroll{max-height:210px;overflow:auto}
+.crm-import-preview table{width:100%;border-collapse:collapse;font-size:12px}
+.crm-import-preview th,.crm-import-preview td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.crm-import-preview th:first-child,.crm-import-preview td:first-child{text-align:left}
+.crm-import-preview th{position:sticky;top:0;background:#17130b;color:var(--gold)}
+.crm-import-status{font-size:12px;margin-top:9px;color:var(--muted)}
+.crm-import-status.ok{color:var(--green)}.crm-import-status.error{color:var(--red)}
+.crm-import-actions{display:flex;gap:9px;margin:0;padding:10px 12px 12px;box-sizing:border-box}.crm-import-actions button{flex:1}
+.crm-import-note{font-size:10px;color:var(--muted);margin-top:8px}
+
+
+/* V3.1 cool steel / midnight-slate framing */
+:root{--frame:#17232b;--frame2:#202f38;--steel:#8fa9b7;--steel-line:#344b58}
+body{background:radial-gradient(ellipse at 50% 0%,#1b2b34 0%,#111719 28%,#090909 72%)}
+.top{border-bottom:1px solid #53636a}
+.workspace{gap:18px;position:relative}
+.workspace:before{content:"";position:absolute;z-index:0;pointer-events:none;left:calc(40% + 1px);top:-24px;bottom:-24px;width:18px;transform:translateX(-9px);background:linear-gradient(90deg,rgba(18,28,34,.48),rgba(38,57,67,.52) 48%,rgba(18,28,34,.48));border-left:1px solid rgba(59,80,91,.48);border-right:1px solid rgba(59,80,91,.48);border-radius:8px}
+.page-heading{background:linear-gradient(100deg,rgba(35,52,61,.68),rgba(22,33,40,.54));border:1px solid rgba(52,73,83,.68);border-radius:9px;padding:10px 12px;margin:0 0 11px;color:#dfc17d;box-shadow:inset 0 1px 0 #ffffff0b}
+.page-heading small{color:#a7b5bb}
+.crm-import-head .pill{color:#17130a;border:1px solid #e1c783;background:linear-gradient(135deg,#e1c47f,#b38a43);font-weight:850;box-shadow:0 2px 9px #0005}
+@media(max-width:899px){.workspace:before{display:none}.page-heading{margin-bottom:10px}}
+
+
+.crm-import-note-panel{display:flex;flex-direction:column;gap:5px;margin:12px 2px 0;padding:13px 15px;border:1px solid rgba(92,119,132,.34);border-radius:11px;background:linear-gradient(105deg,rgba(30,48,57,.25),rgba(17,23,26,.18));color:#9eabb0;font-size:11px;line-height:1.55}
+.crm-import-note-panel strong{color:#cdb477;font-size:9px;letter-spacing:1.2px}
+@media(max-width:899px){.settings .settings-action{margin-right:0}.crm-import-note-panel{margin-top:10px}}
+
+
+/* V3.1.5 — black panels on a cool steel-blue structural frame */
+:root{
+  --frame:#1b2b34;
+  --frame2:#263b46;
+  --steel:#9bb3bf;
+  --steel-line:#405966;
+}
+html{background:#101a20}
+body{
+  background:radial-gradient(ellipse at 50% 0%,#263b46 0%,#1a2a33 34%,#10171b 78%);
+}
+.top{
+  background:linear-gradient(100deg,rgba(8,10,11,.94),rgba(12,15,17,.88));
+  border-bottom:1px solid rgba(115,143,156,.42);
+  border-radius:0 0 10px 10px;
+}
+.workspace{
+  padding:12px 10px 16px;
+  border:1px solid rgba(100,127,140,.28);
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(42,64,76,.58),rgba(25,41,49,.48));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 16px 38px rgba(0,0,0,.24);
+}
+.workspace:before{
+  background:linear-gradient(90deg,rgba(22,37,45,.68),rgba(62,88,101,.72) 48%,rgba(22,37,45,.68));
+  border-left:1px solid rgba(125,154,168,.38);
+  border-right:1px solid rgba(125,154,168,.38);
+  box-shadow:0 0 16px rgba(75,111,128,.12);
+}
+.page-heading{
+  background:linear-gradient(105deg,rgba(54,79,91,.82),rgba(34,53,63,.76));
+  border-color:rgba(116,145,158,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 3px 10px rgba(0,0,0,.18);
+}
+/* Cards are intentionally neutral black/charcoal so they stand out from the blue frame. */
+.card,
+.currency-row,
+.history-item,
+.rate,
+.total,
+.quick-result,
+.crm-import-card,
+.crm-import-note-panel{
+  background:linear-gradient(155deg,#17191a 0%,#0d0f10 100%);
+  border-color:#3a4144;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 9px 24px rgba(0,0,0,.28);
+}
+.rate{background:linear-gradient(145deg,#151718,#0d0f10)}
+.total{background:linear-gradient(145deg,#191a1a,#101112);border-color:#514735}
+.quick-result{background:linear-gradient(145deg,#171818,#0d0f10);border-color:#5a4b30}
+.flow-input,.quick-amount,.quick-pair select,.field input,.crm-import-area{
+  background:#090b0c;
+  border-color:#41494d;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.32);
+}
+.flow-net{background:#151819;border-color:#3f4b4d}
+.flow-net.negative{background:#211719;border-color:#633b40}
+.crm-import-preview{background:#101213;border-color:#41494d}
+.crm-import-preview th{background:#191a18}
+.entry-divider i{background:linear-gradient(90deg,rgba(115,145,158,.22),rgba(115,145,158,.68),rgba(115,145,158,.22))}
+.settings{border-color:rgba(112,139,151,.36)}
+.crm-import-note-panel{border-color:rgba(112,139,151,.35);color:#aab8bd}
+.status{color:#aab8bd}
+@media(max-width:899px){
+  .workspace{padding:9px 7px 12px;border-radius:14px}
+  .workspace:before{display:none}
+  .mobile-tabs{background:rgba(12,16,18,.92);border-color:rgba(112,139,151,.35)}
+}
+
+
+
+/* V3.1.6 — black surfaces throughout; steel-blue reserved for separators */
+:root{--bg:#090909;--panel:#151515;--panel2:#101010;--frame:#090909;--frame2:#101a20;--steel:#9bb3bf;--steel-line:#405966}
+html{background:#090909}
+body{background:#090909!important}
+.top{background:#090909!important;border-bottom:1px solid rgba(115,145,158,.62)!important}
+.workspace{background:#090909!important;border-color:rgba(64,89,102,.72)!important;box-shadow:none!important}
+.page-heading{background:#111!important;border-color:rgba(115,145,158,.58)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important}
+/* Rate Controls becomes a proper black card, aligned with the other panels. */
+.settings{background:linear-gradient(155deg,#17191a 0%,#0d0f10 100%)!important;border:1px solid #3a4144!important;border-radius:14px!important;padding:14px 16px!important;margin:14px 0 0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 9px 24px rgba(0,0,0,.28)!important}
+/* V3.1.7 — remove the central blue spine; retain fine blue panel-frame lines. */
+.workspace:before{display:none!important}
+/* The top brand/header is now its own black panel, framed with a fine steel-blue edge. */
+.top{
+  background:linear-gradient(155deg,#17191a 0%,#0d0f10 100%)!important;
+  border:1px solid rgba(115,145,158,.58)!important;
+  border-radius:14px!important;
+  padding:12px 16px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 9px 24px rgba(0,0,0,.24)!important;
+}
+/* Keep the thin blue lines as subtle frames/separators around panels. */
+.workspace{border-color:rgba(64,89,102,.72)!important}
+.page-heading{border-color:rgba(115,145,158,.58)!important}
+.entry-divider i{background:linear-gradient(90deg,rgba(115,145,158,.25),rgba(115,145,158,.78),rgba(115,145,158,.25))!important}
+@media(max-width:899px){.settings{margin-top:12px!important}.workspace{background:#090909!important}.top{padding:10px 12px!important}}
+
 </style>
 </head>
 <body>
-<main>
+<main class="app-shell">
   <header class="top">
-    <div class="brand"><div class="mark">FX</div><div><div class="eyebrow">GOLDXHUNTER TOOLS</div><h1>GoldXHunter Currency V2.4</h1></div></div>
+    <div class="brand"><img class="brand-logo" src="goldxhunter-logo.webp" alt="GoldXHunter logo"><div><div class="eyebrow">GOLDXHUNTER TOOLS</div><h1>Currency Calculator <span class="version-tag">V3.1.8</span></h1></div></div>
     <div class="pill">USD BASE</div>
   </header>
 
+  <nav class="mobile-tabs" aria-label="Calculator sections">
+    <button class="mobile-tab active" data-view="controlView" type="button">CONTROL CENTRE</button>
+    <button class="mobile-tab" data-view="entriesView" type="button">FINANCIAL ENTRIES</button>
+  </nav>
+  <div class="workspace">
+    <section class="page control-page" id="controlView" aria-label="Control Centre">
+      <div class="page-heading"><span>01 / CONTROL CENTRE</span><small>Rates · Converter · Settings</small></div>
   <section class="card" id="quickConverter">
-    <div class="quick-title"><div class="section-label">Quick Converter</div><span class="pill">12 CURRENCIES</span></div>
+    <div class="quick-title"><div class="section-label">Quick Converter</div><span class="pill currency-count" id="currencyCount">14 CURRENCIES</span></div>
     <p class="quick-sub">Convert one amount instantly without changing your deposit and withdrawal totals.</p>
-    <div class="field"><label for="quickAmount">Amount</label><input class="quick-amount" id="quickAmount" type="number" inputmode="decimal" min="0" step="any" value="3000" placeholder="Enter amount"></div>
+    <div class="quick-result"><small id="quickResultLabel">USD equivalent</small><strong id="quickResult">—</strong></div>
+    <div class="quick-rate" id="quickRate" aria-live="polite">Enter a valid amount to convert.</div>
+    <div class="field"><label for="quickAmount">Amount</label><input class="quick-amount" id="quickAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter amount"></div>
     <div class="quick-pair">
       <div><label for="quickFrom">From</label><select id="quickFrom"></select></div>
       <button class="swap-btn" id="quickSwap" type="button" aria-label="Swap currencies" title="Swap currencies">⇄</button>
       <div><label for="quickTo">To</label><select id="quickTo"></select></div>
     </div>
-    <div class="quick-result"><small id="quickResultLabel">USD equivalent</small><strong id="quickResult">—</strong></div>
-    <div class="quick-rate" id="quickRate">Uses the same rates as the deposit calculator.</div>
   </section>
-
+  <section class="card crm-import-card" id="crmImportCard">
+    <div class="crm-import-head"><div class="section-label">CRM DATA IMPORT</div><span class="pill">MULTI-CRM IMPORT CENTER</span></div>
+    <p class="crm-import-help">Import a CRM summary into GoldXHunter. Paste copied report cells or choose an exported HTML / CSV file. Review every figure before applying.</p>
+    <textarea id="crmImportText" class="crm-import-area" placeholder="Paste the copied CRM summary table here…
+Expected columns: Currency | Deposits | Withdrawals"></textarea>
+    <div class="crm-import-tools"><input id="crmImportFile" type="file" accept=".html,.htm,.csv,.tsv,.txt,text/html,text/csv,text/plain"><button type="button" class="secondary" id="crmParseBtn">Read report</button><button type="button" class="quiet" id="crmClearBtn">Clear report</button></div>
+    <div id="crmImportStatus" class="crm-import-status" role="status">Ready. Nothing is imported until you confirm.</div>
+    <div id="crmImportPreview" class="crm-import-preview hidden">
+      <div class="preview-scroll"><table><thead><tr><th>Currency</th><th>Deposits</th><th>Withdrawals</th></tr></thead><tbody id="crmImportRows"></tbody></table></div>
+      <div class="crm-import-actions"><button type="button" class="primary" id="crmApplyBtn">Confirm & import</button><button type="button" class="quiet" id="crmCancelBtn">Cancel</button></div>
+    </div>
+    
+  </section>
   <section class="card">
     <div class="rate-head"><div class="section-label">Exchange rates</div><div class="rate-status" id="rateBadge">● Starting…</div></div>
     <div class="rates" id="rateGrid">
@@ -52,10 +235,33 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
       <div class="rate"><b>EUR → USD</b><strong id="rateEUR">—</strong><small>per 1 EUR</small></div>
       <div class="rate"><b>CAD → USD</b><strong id="rateCAD">—</strong><small>per 1 CAD</small></div>
       <div class="rate"><b>BTC → USD</b><strong id="rateBTC">—</strong><small>per 1 BTC</small></div>
+      <div class="rate"><b>HKD → USD</b><strong id="rateHKD">—</strong><small>per 1 HKD</small></div>
+      <div class="rate"><b>AUD → USD</b><strong id="rateAUD">—</strong><small>per 1 AUD</small></div>
     </div>
-    <div class="section-label" style="margin-top:14px">Deposit & withdrawal entries</div>
+  </section>
+    <div class="settings"><span class="section-label">Rate controls</span><button class="primary settings-action" id="settingsBtn">Manual Rates / Settings →</button></div>
+    <div class="status" id="status" role="status">Ready</div>
+    </section>
+    <section class="page entries-page" id="entriesView" aria-label="Financial Entries">
+      <div class="page-heading"><span>02 / FINANCIAL ENTRIES</span><small>Portfolio overview · Deposits · Withdrawals</small></div>
+      <section class="card entries-card">
+    <div class="totals-grid">
+      <div class="total"><span>Gross Deposits</span><strong id="totalDeposits">$0.00</strong></div>
+      <div class="total"><span>Withdrawals</span><strong id="totalWithdrawals">$0.00</strong></div>
+      <div class="total"><span>Net Deposits</span><strong id="totalNet">$0.00</strong></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="refreshBtn">↻ Refresh</button>
+      <button class="secondary" id="copyBtn">Copy summary</button>
+      <button class="quiet" id="clearEntriesBtn">Clear entries</button><button class="quiet" id="clearBtn">Clear all</button>
+    </div>
+    <div class="mini-actions">
+      <button class="quiet" id="saveBtn">＋ Save summary</button>
+      <button class="quiet" id="shareBtn">↗ Share</button>
+    </div>
+    <div class="entry-divider"><span>DEPOSIT & WITHDRAWAL ENTRIES</span><i></i></div>
     <div class="currency-list">
-      <div class="currency-row" data-currency="USD">
+<div class="currency-row" data-currency="USD">
         <div class="currency-top">
         <div class="currency-heading">USD<span>US Dollar</span></div>
         <div class="usd-equivalent"><label for="netusd-usd">Net in USD</label><div class="flow-net" id="netusd-usd">—</div></div>
@@ -66,7 +272,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-usd">—</div></div>
         </div>
       </div>
-      <div class="currency-row" data-currency="GBP">
+<div class="currency-row" data-currency="GBP">
         <div class="currency-top">
         <div class="currency-heading">GBP<span>Pound Sterling</span></div>
         <div class="usd-equivalent"><label for="netusd-gbp">Net in USD</label><div class="flow-net" id="netusd-gbp">—</div></div>
@@ -77,7 +283,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-gbp">—</div></div>
         </div>
       </div>
-      <div class="currency-row" data-currency="EUR">
+<div class="currency-row" data-currency="EUR">
         <div class="currency-top">
         <div class="currency-heading">EUR<span>Euro</span></div>
         <div class="usd-equivalent"><label for="netusd-eur">Net in USD</label><div class="flow-net" id="netusd-eur">—</div></div>
@@ -88,7 +294,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-eur">—</div></div>
         </div>
       </div>
-      <div class="currency-row" data-currency="CAD">
+<div class="currency-row" data-currency="CAD">
         <div class="currency-top">
         <div class="currency-heading">CAD<span>Canadian Dollar</span></div>
         <div class="usd-equivalent"><label for="netusd-cad">Net in USD</label><div class="flow-net" id="netusd-cad">—</div></div>
@@ -99,7 +305,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-cad">—</div></div>
         </div>
       </div>
-      <div class="currency-row" data-currency="USC">
+<div class="currency-row" data-currency="USC">
         <div class="currency-top">
         <div class="currency-heading">USC<span>US Cent</span></div>
         <div class="usd-equivalent"><label for="netusd-usc">Net in USD</label><div class="flow-net" id="netusd-usc">—</div></div>
@@ -110,40 +316,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-usc">—</div></div>
         </div>
       </div>
-      <div class="currency-row" data-currency="ILS">
-        <div class="currency-top">
-        <div class="currency-heading">ILS<span>Israeli Shekel</span></div>
-        <div class="usd-equivalent"><label for="netusd-ils">Net in USD</label><div class="flow-net" id="netusd-ils">—</div></div>
-      </div>
-      <div class="flow-grid">
-          <div class="flow-cell"><label for="dep-ils">Deposits</label><input class="flow-input deposit-input" id="dep-ils" data-code="ILS" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="ILS deposits"></div>
-          <div class="flow-cell"><label for="wd-ils">Withdrawals</label><input class="flow-input withdrawal-input" id="wd-ils" data-code="ILS" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="ILS withdrawals"></div>
-          <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-ils">—</div></div>
-        </div>
-      </div>
-      <div class="currency-row" data-currency="USDC">
-        <div class="currency-top">
-        <div class="currency-heading">USDC<span>USD Coin</span></div>
-        <div class="usd-equivalent"><label for="netusd-usdc">Net in USD</label><div class="flow-net" id="netusd-usdc">—</div></div>
-      </div>
-      <div class="flow-grid">
-          <div class="flow-cell"><label for="dep-usdc">Deposits</label><input class="flow-input deposit-input" id="dep-usdc" data-code="USDC" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="USDC deposits"></div>
-          <div class="flow-cell"><label for="wd-usdc">Withdrawals</label><input class="flow-input withdrawal-input" id="wd-usdc" data-code="USDC" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="USDC withdrawals"></div>
-          <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-usdc">—</div></div>
-        </div>
-      </div>
-      <div class="currency-row" data-currency="USDT">
-        <div class="currency-top">
-        <div class="currency-heading">USDT<span>Tether</span></div>
-        <div class="usd-equivalent"><label for="netusd-usdt">Net in USD</label><div class="flow-net" id="netusd-usdt">—</div></div>
-      </div>
-      <div class="flow-grid">
-          <div class="flow-cell"><label for="dep-usdt">Deposits</label><input class="flow-input deposit-input" id="dep-usdt" data-code="USDT" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="USDT deposits"></div>
-          <div class="flow-cell"><label for="wd-usdt">Withdrawals</label><input class="flow-input withdrawal-input" id="wd-usdt" data-code="USDT" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="USDT withdrawals"></div>
-          <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-usdt">—</div></div>
-        </div>
-      </div>
-      <div class="currency-row" data-currency="BTC">
+<div class="currency-row" data-currency="BTC">
         <div class="currency-top">
         <div class="currency-heading">BTC<span>Bitcoin</span></div>
         <div class="usd-equivalent"><label for="netusd-btc">Net in USD</label><div class="flow-net" id="netusd-btc">—</div></div>
@@ -154,7 +327,51 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-btc">—</div></div>
         </div>
       </div>
-      <div class="currency-row" data-currency="AED">
+<div class="currency-row" data-currency="USDC">
+        <div class="currency-top">
+        <div class="currency-heading">USDC<span>USD Coin</span></div>
+        <div class="usd-equivalent"><label for="netusd-usdc">Net in USD</label><div class="flow-net" id="netusd-usdc">—</div></div>
+      </div>
+      <div class="flow-grid">
+          <div class="flow-cell"><label for="dep-usdc">Deposits</label><input class="flow-input deposit-input" id="dep-usdc" data-code="USDC" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="USDC deposits"></div>
+          <div class="flow-cell"><label for="wd-usdc">Withdrawals</label><input class="flow-input withdrawal-input" id="wd-usdc" data-code="USDC" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="USDC withdrawals"></div>
+          <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-usdc">—</div></div>
+        </div>
+      </div>
+<div class="currency-row" data-currency="USDT">
+        <div class="currency-top">
+        <div class="currency-heading">USDT<span>Tether</span></div>
+        <div class="usd-equivalent"><label for="netusd-usdt">Net in USD</label><div class="flow-net" id="netusd-usdt">—</div></div>
+      </div>
+      <div class="flow-grid">
+          <div class="flow-cell"><label for="dep-usdt">Deposits</label><input class="flow-input deposit-input" id="dep-usdt" data-code="USDT" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="USDT deposits"></div>
+          <div class="flow-cell"><label for="wd-usdt">Withdrawals</label><input class="flow-input withdrawal-input" id="wd-usdt" data-code="USDT" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="USDT withdrawals"></div>
+          <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-usdt">—</div></div>
+        </div>
+      </div>
+<div class="currency-row" data-currency="HKD">
+        <div class="currency-top">
+        <div class="currency-heading">HKD<span>Hong Kong Dollar</span></div>
+        <div class="usd-equivalent"><label for="netusd-hkd">Net in USD</label><div class="flow-net" id="netusd-hkd">—</div></div>
+      </div>
+      <div class="flow-grid">
+          <div class="flow-cell"><label for="dep-hkd">Deposits</label><input class="flow-input deposit-input" id="dep-hkd" data-code="HKD" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="HKD deposits"></div>
+          <div class="flow-cell"><label for="wd-hkd">Withdrawals</label><input class="flow-input withdrawal-input" id="wd-hkd" data-code="HKD" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="HKD withdrawals"></div>
+          <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-hkd">—</div></div>
+        </div>
+      </div>
+<div class="currency-row" data-currency="AUD">
+        <div class="currency-top">
+        <div class="currency-heading">AUD<span>Australian Dollar</span></div>
+        <div class="usd-equivalent"><label for="netusd-aud">Net in USD</label><div class="flow-net" id="netusd-aud">—</div></div>
+      </div>
+      <div class="flow-grid">
+          <div class="flow-cell"><label for="dep-aud">Deposits</label><input class="flow-input deposit-input" id="dep-aud" data-code="AUD" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="AUD deposits"></div>
+          <div class="flow-cell"><label for="wd-aud">Withdrawals</label><input class="flow-input withdrawal-input" id="wd-aud" data-code="AUD" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="AUD withdrawals"></div>
+          <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-aud">—</div></div>
+        </div>
+      </div>
+<div class="currency-row" data-currency="AED">
         <div class="currency-top">
         <div class="currency-heading">AED<span>UAE Dirham</span></div>
         <div class="usd-equivalent"><label for="netusd-aed">Net in USD</label><div class="flow-net" id="netusd-aed">—</div></div>
@@ -165,7 +382,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-aed">—</div></div>
         </div>
       </div>
-      <div class="currency-row" data-currency="SAR">
+<div class="currency-row" data-currency="SAR">
         <div class="currency-top">
         <div class="currency-heading">SAR<span>Saudi Riyal</span></div>
         <div class="usd-equivalent"><label for="netusd-sar">Net in USD</label><div class="flow-net" id="netusd-sar">—</div></div>
@@ -176,7 +393,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-sar">—</div></div>
         </div>
       </div>
-      <div class="currency-row" data-currency="KWD">
+<div class="currency-row" data-currency="KWD">
         <div class="currency-top">
         <div class="currency-heading">KWD<span>Kuwaiti Dinar</span></div>
         <div class="usd-equivalent"><label for="netusd-kwd">Net in USD</label><div class="flow-net" id="netusd-kwd">—</div></div>
@@ -187,29 +404,27 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
           <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-kwd">—</div></div>
         </div>
       </div>
+<div class="currency-row" data-currency="ILS">
+        <div class="currency-top">
+        <div class="currency-heading">ILS<span>Israeli Shekel</span></div>
+        <div class="usd-equivalent"><label for="netusd-ils">Net in USD</label><div class="flow-net" id="netusd-ils">—</div></div>
+      </div>
+      <div class="flow-grid">
+          <div class="flow-cell"><label for="dep-ils">Deposits</label><input class="flow-input deposit-input" id="dep-ils" data-code="ILS" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="ILS deposits"></div>
+          <div class="flow-cell"><label for="wd-ils">Withdrawals</label><input class="flow-input withdrawal-input" id="wd-ils" data-code="ILS" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-label="ILS withdrawals"></div>
+          <div class="flow-cell"><label>Net deposits</label><div class="flow-net" id="net-ils">—</div></div>
+        </div>
+      </div>
     </div>
-    <div class="totals-grid">
-      <div class="total"><span>Gross Deposits</span><strong id="totalDeposits">$0.00</strong></div>
-      <div class="total"><span>Withdrawals</span><strong id="totalWithdrawals">$0.00</strong></div>
-      <div class="total"><span>Net Deposits</span><strong id="totalNet">$0.00</strong></div>
-    </div>
-    <div class="actions">
-      <button class="primary" id="refreshBtn">↻ Refresh</button>
-      <button class="secondary" id="copyBtn">Copy summary</button>
-      <button class="quiet" id="clearBtn">Clear</button>
-    </div>
-    <div class="mini-actions">
-      <button class="quiet" id="saveBtn">＋ Save summary</button>
-      <button class="quiet" id="shareBtn">↗ Share</button>
-    </div>
-    <div class="settings"><span class="section-label">Rate controls</span><button id="settingsBtn">Manual rates / settings →</button></div>
-    <div class="status" id="status" role="status">Ready</div>
-  </section>
 
+      </section>
   <section class="card">
     <div class="panel-title"><div class="section-label">Saved productivity summaries</div><button class="quiet" id="clearHistoryBtn" style="min-height:32px;padding:6px 9px;font-size:11px">Clear history</button></div>
     <div class="history-list" id="history"><div style="color:var(--muted);font-size:12px">No saved summaries yet.</div></div>
   </section>
+  <div class="crm-import-note-panel" role="note"><strong>IMPORT INFORMATION</strong><span>Only currencies listed in the import preview are updated. Other currencies remain unchanged. Net deposit columns are ignored, and negative withdrawals are converted to positive values. Reports are processed locally on this device.</span></div>
+    </section>
+  </div>
   <footer>Net deposits may be negative when withdrawals exceed deposits. Rates are indicative reference rates, not guaranteed transaction prices. Fiat: ExchangeRate-API · Crypto: CoinGecko.</footer>
 </main>
 
@@ -224,11 +439,11 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
 
 <script>
 (() => {
-  const codes = ['USD','GBP','EUR','CAD','USC','ILS','USDC','USDT','BTC','AED','SAR','KWD'];
+  const codes = ['USD','GBP','EUR','CAD','USC','BTC','USDC','USDT','HKD','AUD','AED','SAR','KWD','ILS'];
   const ids = codes.map(c=>c.toLowerCase());
-  const fiat = ['GBP','EUR','CAD','ILS','AED','SAR','KWD'];
+  const fiat = ['GBP','EUR','CAD','HKD','AUD','AED','SAR','KWD','ILS'];
   const crypto = ['USDC','USDT','BTC'];
-  const fallback = {USD:1,GBP:1.3082,EUR:1.0975,CAD:0.6974,USC:0.01,ILS:0.28,USDC:1,USDT:1,BTC:100000,AED:0.2723,SAR:0.2666,KWD:3.25};
+  const fallback = {USD:1,GBP:1.3082,EUR:1.0975,CAD:0.6974,USC:0.01,BTC:100000,USDC:1,USDT:1,HKD:0.128,AUD:0.655,AED:0.2723,SAR:0.2666,KWD:3.25,ILS:0.28};
   let rates={...fallback}, updatedAt=null, refreshedAt=null, manual=false;
   const $ = id => document.getElementById(id);
   const fmt = (n, code='USD') => {
@@ -258,7 +473,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
     if($('quickResult'))renderQuickConverter();
     return {amounts:a,gross,withdrawals,net};
   };
-  const currencyNames={USD:'US Dollar',GBP:'Pound Sterling',EUR:'Euro',CAD:'Canadian Dollar',USC:'US Cent',ILS:'Israeli Shekel',USDC:'USD Coin',USDT:'Tether',BTC:'Bitcoin',AED:'UAE Dirham',SAR:'Saudi Riyal',KWD:'Kuwaiti Dinar'};
+  const currencyNames={USD:'US Dollar',GBP:'Pound Sterling',EUR:'Euro',CAD:'Canadian Dollar',USC:'US Cent',BTC:'Bitcoin',USDC:'USD Coin',USDT:'Tether',HKD:'Hong Kong Dollar',AUD:'Australian Dollar',AED:'UAE Dirham',SAR:'Saudi Riyal',KWD:'Kuwaiti Dinar',ILS:'Israeli Shekel'};
   const quickFormat=(value,code)=>{
     const digits=code==='BTC'?8:code==='KWD'?3:2;
     return Number(value).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
@@ -277,9 +492,10 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
     $('quickRate').textContent='1 '+from+' = '+quickFormat(oneUnit,to)+' '+to+' · Indicative rate';
   }
   function setupQuickConverter(){
+    $('currencyCount').textContent=codes.length+' CURRENCIES';
     const options=codes.map(c=>`<option value="${c}">${c} — ${currencyNames[c]}</option>`).join('');
     $('quickFrom').innerHTML=options;$('quickTo').innerHTML=options;
-    $('quickFrom').value='ILS';$('quickTo').value='USD';
+    $('quickFrom').value='EUR';$('quickTo').value='USD';
     $('quickAmount').addEventListener('input',renderQuickConverter);
     $('quickFrom').addEventListener('change',renderQuickConverter);
     $('quickTo').addEventListener('change',renderQuickConverter);
@@ -287,7 +503,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
     renderQuickConverter();
   }
   const renderRates = () => {
-    ['GBP','EUR','CAD'].forEach(c=>$('rate'+c).textContent=fmt(rates[c],c));
+    ['GBP','EUR','CAD','HKD','AUD'].forEach(c=>$('rate'+c).textContent=fmt(rates[c],c));
     $('rateBTC').textContent='$'+fmt(rates.BTC,'BTC');
     $('rateBadge').textContent=manual?'● Manual rates':(updatedAt?'● Live rates':'● Offline fallback');
   };
@@ -307,7 +523,7 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
       if(!cryptoRes.ok)throw new Error('Crypto price service unavailable');
       const [fx,coins]=await Promise.all([fxRes.json(),cryptoRes.json()]);
       if(fx.result!=='success')throw new Error('Invalid fiat rate response');
-      const required={GBP:'GBP',EUR:'EUR',CAD:'CAD',ILS:'ILS',AED:'AED',SAR:'SAR',KWD:'KWD'};
+      const required={GBP:'GBP',EUR:'EUR',CAD:'CAD',HKD:'HKD',AUD:'AUD',AED:'AED',SAR:'SAR',KWD:'KWD',ILS:'ILS'};
       for(const [code,key] of Object.entries(required)){
         if(!Number.isFinite(fx.rates[key])||fx.rates[key]<=0)throw new Error('Missing '+code+' rate');
       }
@@ -367,14 +583,187 @@ footer{text-align:center;color:#5d718b;font-size:10px;margin:16px 0 0}
     localStorage.setItem('currencySettings',JSON.stringify({manual,rates:r}));renderRates();calculate();closeSettings();status(manual?'Manual rates applied.':'Live rates selected.','ok');if(!manual)fetchRates();
   };
   document.querySelectorAll('.deposit-input,.withdrawal-input').forEach(input=>input.addEventListener('input',calculate));
-  $('refreshBtn').onclick=fetchRates;$('clearBtn').onclick=()=>{document.querySelectorAll('.deposit-input,.withdrawal-input').forEach(input=>input.value='');calculate();status('All deposit and withdrawal entries cleared.');};
+  $('refreshBtn').onclick=fetchRates;
+  $('clearEntriesBtn').onclick=()=>{
+    document.querySelectorAll('.deposit-input,.withdrawal-input').forEach(input=>input.value='');
+    document.querySelectorAll('.currency-row .flow-net').forEach(box=>{box.textContent='—';box.classList.remove('negative');});
+    // Deliberately preserve the portfolio summary at the top so it can still be saved/copied.
+    status('Currency entries cleared. Portfolio summary preserved — save or copy it before using Clear all.','ok');
+  };
+  $('clearBtn').onclick=()=>{
+    document.querySelectorAll('.deposit-input,.withdrawal-input').forEach(input=>input.value='');
+    calculate();
+    status('All entries and the current portfolio summary have been cleared. Saved history is unchanged.');
+  };
   const buildSummaryText=()=>{const r=calculate();return 'GoldXHunter Productivity Summary\nGross Deposits: $'+fmt(r.gross)+' USD\nWithdrawals: $'+fmt(r.withdrawals)+' USD\nNet Deposits: $'+fmt(r.net)+' USD';};
   $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(buildSummaryText());status('Productivity summary copied.','ok');}catch{status('Clipboard access unavailable in this browser.','error');}};
-  $('shareBtn').onclick=async()=>{const msg=buildSummaryText();if(navigator.share){try{await navigator.share({title:'GoldXHunter Currency V2.4',text:msg});}catch{}}else{try{await navigator.clipboard.writeText(msg);status('Summary copied.','ok');}catch{status('Sharing is not supported in this browser.','error');}}};
+  $('shareBtn').onclick=async()=>{const msg=buildSummaryText();if(navigator.share){try{await navigator.share({title:'GoldXHunter Currency Calculator',text:msg});}catch{}}else{try{await navigator.clipboard.writeText(msg);status('Summary copied.','ok');}catch{status('Sharing is not supported in this browser.','error');}}};
   $('saveBtn').onclick=saveCalculation;$('clearHistoryBtn').onclick=()=>{localStorage.removeItem('currencyHistory');renderHistory();status('Saved history cleared.');};
   $('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings();});
+
+  // Built-in CRM import: paste copied table cells or load an exported HTML/CSV/TSV file.
+  let pendingCrmImport = null;
+  const crmSupported = new Set(codes);
+  const crmNorm = value => String(value ?? '').replace(/\s+/g,' ').trim().toLowerCase();
+  function crmAmount(value){
+    let s=String(value ?? '').trim();
+    if(!s || s==='-' || s==='—') return 0;
+    const paren=/^\(.*\)$/.test(s);
+    s=s.replace(/[\s,]/g,'').replace(/[^0-9.()\-]/g,'').replace(/[()]/g,'');
+    if(!s || s==='-' || s==='.') return 0;
+    const n=Number(s); return Number.isFinite(n) ? (paren ? -Math.abs(n) : n) : NaN;
+  }
+  function crmRowsFromGrid(grid){
+    const normRows=grid.map(row=>row.map(crmNorm));
+    for(let r=0;r<Math.min(normRows.length,10);r++){
+      const cells=normRows[r];
+      const find=aliases=>cells.findIndex(v=>aliases.includes(v));
+      const ci=find(['currency','currency code']);
+      const di=find(['deposit','deposits','total deposit','total deposits','deposit total']);
+      const wi=find(['withdraw','withdrawal','withdrawals','total withdraw','total withdrawal','total withdrawals','withdraw total']);
+      if(ci<0||di<0||wi<0) continue;
+      const data={};
+      for(const row of grid.slice(r+1)){
+        if(Math.max(ci,di,wi)>=row.length) continue;
+        const code=String(row[ci]??'').trim().toUpperCase().replace(/[^A-Z]/g,'');
+        if(!crmSupported.has(code)) continue;
+        const dep=crmAmount(row[di]),wd=crmAmount(row[wi]);
+        if(!Number.isFinite(dep)||!Number.isFinite(wd)) continue;
+        data[code]={deposits:Math.max(0,dep),withdrawals:Math.abs(wd)};
+      }
+      if(Object.keys(data).length) return data;
+    }
+    return null;
+  }
+  function crmParseHTML(text){
+    const doc=new DOMParser().parseFromString(text,'text/html');
+    const candidates=[];
+    for(const table of doc.querySelectorAll('table')){
+      const grid=[...table.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(td=>td.textContent.trim()));
+      const parsed=crmRowsFromGrid(grid); if(parsed)candidates.push(parsed);
+    }
+    return candidates.sort((a,b)=>Object.keys(b).length-Object.keys(a).length)[0]||null;
+  }
+  function crmParseDelimited(text){
+    const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(line=>line.trim());
+    if(!lines.length)return null;
+    const sample=lines.slice(0,5).join('\n');
+    const delim=(sample.match(/\t/g)||[]).length >= (sample.match(/,/g)||[]).length ? '\t' : ',';
+    const grid=lines.map(line=>{
+      if(delim==='\t') return line.split('\t').map(x=>x.trim());
+      const out=[];let cur='',quoted=false;
+      for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'&&quoted){cur+='"';i++;}else if(ch==='"'){quoted=!quoted;}else if(ch===','&&!quoted){out.push(cur.trim());cur='';}else cur+=ch;}out.push(cur.trim());return out;
+    });
+    const regular=crmRowsFromGrid(grid);
+    if(regular) return regular;
+
+    // Some CRM clipboards place each column heading on its own line,
+    // followed by tab-separated data rows. Rebuild a normal table from that layout.
+    const headerAliases={
+      currency:['currency','currency code'],
+      deposit:['deposit','deposits','total deposit','total deposits','deposit total'],
+      withdraw:['withdraw','withdrawal','withdrawals','total withdraw','total withdrawal','total withdrawals','withdraw total']
+    };
+    // Detect the actual end of the vertically copied header block. Do not
+    // assume a fixed number of header lines: that was skipping early currencies.
+    const headerScanLimit=Math.min(lines.length,12);
+    const headerPositions={};
+    for(let i=0;i<headerScanLimit;i++){
+      const label=crmNorm(lines[i]);
+      for(const [key,aliases] of Object.entries(headerAliases)){
+        if(aliases.includes(label)) headerPositions[key]=i;
+      }
+    }
+    if(headerPositions.currency!==undefined && headerPositions.deposit!==undefined && headerPositions.withdraw!==undefined){
+      const headerCount=Math.max(...Object.values(headerPositions))+1;
+      const dataLines=lines.slice(headerCount);
+      const dataGrid=dataLines.map(line=>line.includes('\t')?line.split('\t').map(x=>x.trim()):line.split(/\s{2,}/).map(x=>x.trim()));
+      const orderedHeaders=Array(headerCount).fill('');
+      orderedHeaders[headerPositions.currency]='Currency';
+      orderedHeaders[headerPositions.deposit]='Total Deposit';
+      orderedHeaders[headerPositions.withdraw]='Total Withdraw';
+      const rebuilt=[orderedHeaders,...dataGrid];
+      const parsed=crmRowsFromGrid(rebuilt);
+      if(parsed) return parsed;
+    }
+
+    // Fallback for browser clipboard text that collapses table cells into spaces.
+    // Currency rows contain: code, deposit, withdrawal, net deposit. Ignore net deposit.
+    const spacedData={};
+    const amountPattern='([+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?)';
+    const rowPattern=new RegExp('^\\s*([A-Z]{3,5})\\s+'+amountPattern+'\\s+'+amountPattern+'\\s+'+amountPattern+'\\s*$','i');
+    for(const line of lines){
+      const match=line.trim().match(rowPattern);
+      if(!match) continue;
+      const code=match[1].toUpperCase();
+      if(!crmSupported.has(code)) continue;
+      const dep=crmAmount(match[2]), wd=crmAmount(match[3]);
+      if(Number.isFinite(dep)&&Number.isFinite(wd))
+        spacedData[code]={deposits:Math.max(0,dep),withdrawals:Math.abs(wd)};
+    }
+    if(Object.keys(spacedData).length) return spacedData;
+    return null;
+  }
+  function crmSetStatus(message,type=''){const el=$('crmImportStatus');el.textContent=message;el.className='crm-import-status '+type;}
+  function crmShowPreview(data){
+    pendingCrmImport=data;const tbody=$('crmImportRows');tbody.innerHTML='';
+    Object.keys(data).sort((a,b)=>codes.indexOf(a)-codes.indexOf(b)).forEach(code=>{
+      const tr=document.createElement('tr');
+      [code,fmt(data[code].deposits,code),fmt(data[code].withdrawals,code)].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td);});tbody.appendChild(tr);
+    });
+    $('crmImportPreview').classList.remove('hidden');
+    crmSetStatus(`${Object.keys(data).length} currencies detected. Check the preview, then confirm to update those currencies only.`,'ok');
+  }
+  function crmReadInput(text){
+    const trimmed=String(text||'').trim();if(!trimmed){crmSetStatus('Paste the CRM summary or choose an exported report file.','error');return;}
+    let data=null;
+    if(/<table[\s>]/i.test(trimmed)) data=crmParseHTML(trimmed);
+    if(!data) data=crmParseDelimited(trimmed);
+    if(!data){pendingCrmImport=null;$('crmImportPreview').classList.add('hidden');crmSetStatus('Could not identify the required columns: Currency, Deposits and Withdrawals. The word \"Total\" is optional. Copy the report including its column headers, or upload an HTML/CSV export.','error');return;}
+    crmShowPreview(data);
+  }
+  $('crmParseBtn').addEventListener('click',()=>crmReadInput($('crmImportText').value));
+  $('crmClearBtn').addEventListener('click',()=>{
+    $('crmImportText').value='';
+    $('crmImportFile').value='';
+    pendingCrmImport=null;
+    $('crmImportRows').innerHTML='';
+    $('crmImportPreview').classList.add('hidden');
+    crmSetStatus('Report cleared. Confirmation preview removed; calculator entries and portfolio summary were not changed.');
+  });
+  $('crmImportFile').addEventListener('change',async event=>{
+    const file=event.target.files?.[0];if(!file)return;
+    try{const text=await file.text();$('crmImportText').value=text;crmReadInput(text);}catch(e){crmSetStatus('Could not read that file: '+e.message,'error');}
+  });
+  $('crmCancelBtn').addEventListener('click',()=>{pendingCrmImport=null;$('crmImportPreview').classList.add('hidden');crmSetStatus('Import cancelled. Calculator values were not changed.');});
+  $('crmApplyBtn').addEventListener('click',()=>{
+    if(!pendingCrmImport){crmSetStatus('Read a report and review its preview before importing.','error');return;}
+    const applied=[];
+    for(const [code,values] of Object.entries(pendingCrmImport)){
+      const key=code.toLowerCase(),dep=$('dep-'+key),wd=$('wd-'+key);
+      if(!dep||!wd)continue;
+      dep.value=String(values.deposits);wd.value=String(values.withdrawals);
+      dep.dispatchEvent(new Event('input',{bubbles:true}));dep.dispatchEvent(new Event('change',{bubbles:true}));
+      wd.dispatchEvent(new Event('input',{bubbles:true}));wd.dispatchEvent(new Event('change',{bubbles:true}));applied.push(code);
+    }
+    calculate();pendingCrmImport=null;$('crmImportPreview').classList.add('hidden');
+    crmSetStatus(`Imported ${applied.length} currencies: ${applied.join(', ')}. Other currencies were left unchanged.`,'ok');
+    status('CRM report imported successfully. Review the financial totals.','ok');
+  });
+
   setupQuickConverter();loadSaved();renderHistory();calculate();fetchRates();
   if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+
+<script>
+(() => {
+  const tabs=[...document.querySelectorAll('.mobile-tab')];
+  const views=[...document.querySelectorAll('.page')];
+  function show(id){views.forEach(v=>v.classList.toggle('active',v.id===id));tabs.forEach(t=>t.classList.toggle('active',t.dataset.view===id));}
+  tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.view)));
+  show('controlView');
+  window.addEventListener('resize',()=>{if(window.innerWidth>=900)views.forEach(v=>v.classList.add('active'));else if(!views.some(v=>v.classList.contains('active')))show('controlView');});
 })();
 </script>
 </body>
